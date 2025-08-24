@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Complete Food Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 28px;
+            margin-left: 10px;
+        }
+        
+        .logo i {
+            color: white;
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-buttons button {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .auth-buttons button:hover {
+            background: #fffc00;
+            transform: translateY(-2px);
+        }
+        
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 50px 0;
+            min-height: 70vh;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 32px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            width: 100%;
+            padding: 0 20px;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+        }
+        
+        .search-bar button {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .form-submit {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .form-submit:hover {
+            background: #ff6b4a;
+        }
+        
+        /* Menu Styles */
+        .menu-category {
+            margin-bottom: 50px;
+        }
+        
+        .menu-category h3 {
+            font-size: 24px;
+            color: #ff7e5f;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff7e5f;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-item-info {
+            flex: 1;
+        }
+        
+        .menu-item-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .menu-item-desc {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        .menu-item-price {
+            font-weight: bold;
+            color: #ff7e5f;
+            font-size: 18px;
+            margin-left: 15px;
+        }
+        
+        /* Restaurant Styles */
+        .restaurants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .restaurant-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .restaurant-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .restaurant-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .restaurant-info {
+            padding: 20px;
+        }
+        
+        .restaurant-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .restaurant-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .restaurant-rating {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .rating {
+            font-weight: bold;
+            color: #ff7e5f;
+        }
+        
+        /* Checkout Styles */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .checkout-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checkout-items {
+            margin-bottom: 20px;
+        }
+        
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checkout-total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        /* About Styles */
+        .about-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-content h3 {
+            color: #ff7e5f;
+            margin: 20px 0 10px;
+        }
+        
+        .about-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Styles */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 36px;
+            color: #ff7e5f;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ff7e5f;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #ff7e5f;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .search-bar input {
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+            
+            .search-bar button {
+                border-radius: 50px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .restaurants {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>FoodExpress</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="menu">Menu</a></li>
+                        <li><a href="#" class="nav-link" data-section="restaurants">Restaurants</a></li>
+                        <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button id="login-btn">Login</button>
+                    <button id="signup-btn">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Craving something delicious?</h2>
+                <p>Order food from favorite restaurants around Muzaffarabad</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="What are you craving for?">
+                    <button>Search</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="menu-items">
+                <div class="menu-item-card">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Pizza</div>
+                        <div class="menu-item-desc">Delicious pizzas with various toppings</div>
+                    </div>
+                    <div class="menu-item-price">From Rs. 850</div>
+                </div>
+                <div class="menu-item-card">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Burgers</div>
+                        <div class="menu-item-desc">Juicy burgers with fresh ingredients</div>
+                    </div>
+                    <div class="menu-item-price">From Rs. 550</div>
+                </div>
+                <div class="menu-item-card">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Pasta</div>
+                        <div class="menu-item-desc">Creamy and delicious pasta dishes</div>
+                    </div>
+                    <div class="menu-item-price">From Rs. 650</div>
+                </div>
+                <div class="menu-item-card">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Desserts</div>
+                        <div class="menu-item-desc">Sweet treats to satisfy your cravings</div>
+                    </div>
+                    <div class="menu-item-price">From Rs. 350</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            
+            <div class="menu-category">
+                <h3>Pizzas</h3>
+                <div class="menu-items">
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Margherita Pizza</div>
+                            <div class="menu-item-desc">Classic pizza with tomato sauce, mozzarella, and basil</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 850</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Pepperoni Pizza</div>
+                            <div class="menu-item-desc">Spicy pepperoni with mozzarella cheese</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 950</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">BBQ Chicken Pizza</div>
+                            <div class="menu-item-desc">Grilled chicken with BBQ sauce and onions</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 1050</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>Burgers</h3>
+                <div class="menu-items">
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Beef Burger</div>
+                            <div class="menu-item-desc">Juicy beef patty with fresh vegetables and special sauce</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 550</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chicken Burger</div>
+                            <div class="menu-item-desc">Grilled chicken breast with lettuce and mayo</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 500</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Zinger Burger</div>
+                            <div class="menu-item-desc">Crispy chicken fillet with spicy sauce</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 600</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>Pasta</h3>
+                <div class="menu-items">
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Creamy Pasta</div>
+                            <div class="menu-item-desc">Pasta in rich creamy sauce with mushrooms and chicken</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 650</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Spaghetti Bolognese</div>
+                            <div class="menu-item-desc">Classic spaghetti with meat sauce</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 700</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>Desserts</h3>
+                <div class="menu-items">
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chocolate Brownie</div>
+                            <div class="menu-item-desc">Rich chocolate brownie with vanilla ice cream</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 350</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">Chocolate Cake</div>
+                            <div class="menu-item-desc">Decadent chocolate cake with chocolate frosting</div>
+                        </div>
+                        <div class="menu-item-price">Rs. 400</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Our Restaurant Partners</h2>
+            <div class="restaurants">
+                <div class="restaurant-card">
+                    <div class="restaurant-img">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Italian Restaurant">
+                    </div>
+                    <div class="restaurant-info">
+                        <h3>Italian Delight</h3>
+                        <p>Authentic Italian cuisine with wood-fired pizzas and pastas</p>
+                        <div class="restaurant-rating">
+                            <span class="rating">4.5 ★</span>
+                            <button class="form-submit">View Menu</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-img">
+                        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Burger Joint">
+                    </div>
+                    <div class="restaurant-info">
+                        <h3>Burger Heaven</h3>
+                        <p>Gourmet burgers with fresh ingredients and special sauces</p>
+                        <div class="restaurant-rating">
+                            <span class="rating">4.7 ★</span>
+                            <button class="form-submit">View Menu</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-img">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sushi Restaurant">
+                    </div>
+                    <div class="restaurant-info">
+                        <h3>Kashmiri Spice</h3>
+                        <p>Traditional Kashmiri cuisine with authentic flavors</p>
+                        <div class="restaurant-rating">
+                            <span class="rating">4.9 ★</span>
+                            <button class="form-submit">View Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Login to Your Account</h2>
+            <div class="form-container">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="form-submit">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 20px;">
+                    Don't have an account? <a href="#" id="goto-register">Register here</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Create an Account</h2>
+            <div class="form-container">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="form-submit">Register</button>
+                </form>
+                <p style="text-align: center; margin-top: 20px;">
+                    Already have an account? <a href="#" id="goto-login">Login here</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Checkout</h2>
+            <div class="checkout-container">
+                <div>
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 20px;">Delivery Information</h3>
+                        <form id="checkout-form">
+                            <div class="form-group">
+                                <label for="checkout-name">Full Name</label>
+                                <input type="text" id="checkout-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-phone">Phone Number</label>
+                                <input type="tel" id="checkout-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-address">Delivery Address</label>
+                                <textarea id="checkout-address" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-payment">Payment Method</label>
+                                <select id="checkout-payment" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="cash">Cash on Delivery</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="form-submit">Place Order</button>
+                        </form>
+                    </div>
+                </div>
+                <div>
+                    <div class="checkout-summary">
+                        <h3 style="margin-bottom: 20px;">Order Summary</h3>
+                        <div class="checkout-items">
+                            <div class="checkout-item">
+                                <span>Margherita Pizza</span>
+                                <span>Rs. 850</span>
+                            </div>
+                            <div class="checkout-item">
+                                <span>Beef Burger</span>
+                                <span>Rs. 550</span>
+                            </div>
+                            <div class="checkout-item">
+                                <span>Chocolate Brownie</span>
+                                <span>Rs. 350</span>
+                            </div>
+                            <div class="checkout-item">
+                                <span>Delivery Fee</span>
+                                <span>Rs. 100</span>
+                            </div>
+                        </div>
+                        <div class="checkout-total">
+                            Total: Rs. 1850
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <p>FoodExpress is Muzaffarabad's premier food delivery service, connecting hungry customers with the best local restaurants. Founded in 2020, we've been serving the community with delicious meals delivered right to your doorstep.</p>
+                
+                <h3>Our Mission</h3>
+                <p>To provide convenient access to high-quality food from a variety of cuisines, supporting local restaurants while satisfying our customers' cravings.</p>
+                
+                <h3>Why Choose Us?</h3>
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li style="margin-bottom: 10px;">Fast delivery within 30 minutes</li>
+                    <li style="margin-bottom: 10px;">Wide selection of restaurants and cuisines</li>
+                    <li style="margin-bottom: 10px;">Easy ordering process</li>
+                    <li style="margin-bottom: 10px;">Secure payment options</li>
+                    <li>24/7 customer support</li>
+                </ul>
+                
+                <h3>Our Team</h3>
+                <p>We are a dedicated team of food enthusiasts who are passionate about bringing the best dining experience to your home. Our delivery partners are trained to ensure your food arrives fresh and on time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="form-container">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>03245316189</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>ayeshasaed17@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>Muzaffarabad, Azad Kashmir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>FoodExpress is Muzaffarabad's leading food delivery service, connecting hungry customers with the best local restaurants.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" class="nav-link" data-section="home">Home</a></p>
+                    <p><a href="#" class="nav-link" data-section="menu">Menu</a></p>
+                    <p><a href="#" class="nav-link" data-section="restaurants">Restaurants</a></p>
+                    <p><a href="#" class="nav-link" data-section="about">About</a></p>
+                    <p><a href="#" class="nav-link" data-section="contact">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> 03245316189</p>
+                    <p><i class="fas fa-envelope"></i> ayeshasaed17@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Muzaffarabad, Azad Kashmir</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 FoodExpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const gotoLogin = document.getElementById('goto-login');
+        const gotoRegister = document.getElementById('goto-register');
+        
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('data-section');
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show the corresponding section
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Auth buttons
+        loginBtn.addEventListener('click', () => {
+            // Update active nav link
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            // Show login section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'login') {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        signupBtn.addEventListener('click', () => {
+            // Update active nav link
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            // Show registration section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'registration') {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        // Auth links
+        gotoLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Show login section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'login') {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        gotoRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Show registration section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'registration') {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        // Form submissions
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login functionality would be implemented here!');
+            // Show home section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'home') {
+                    section.classList.add('active');
+                }
+            });
+            navLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="home"]').classList.add('active');
+        });
+        
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Registration functionality would be implemented here!');
+            // Show home section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'home') {
+                    section.classList.add('active');
+                }
+            });
+            navLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="home"]').classList.add('active');
+        });
+        
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Order placed successfully!');
+            // Show home section
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'home') {
+                    section.classList.add('active');
+                }
+            });
+            navLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="home"]').classList.add('active');
+        });
+        
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent successfully!');
+            // Reset form
+            document.getElementById('contact-form').reset();
+        });
+    </script>
+</body>
+</html>
